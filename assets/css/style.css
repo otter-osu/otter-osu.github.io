@@ -95,3 +95,29 @@ footer{border-top:2px solid var(--rule);padding-top:44px;padding-bottom:48px}
   .track{grid-auto-columns:86%}
 }
 @media(max-width:520px){.people{grid-template-columns:1fr}.top nav{gap:18px}}
+
+/* Phones */
+@media(max-width:640px){
+  .top,.intro,.band,footer{padding-left:20px;padding-right:20px}
+  .top{flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px;padding-bottom:14px}
+  .top nav{gap:6px 20px;flex-wrap:wrap}
+  .top nav a{font-size:15px}
+  .intro{padding-top:32px;padding-bottom:44px;gap:60px}
+  .intro h1{font-size:2.1rem}
+  .intro .tagline{font-size:1.25rem;margin-top:10px}
+  .intro .lede{font-size:1.15rem;margin-top:22px}
+  .next{padding:24px 22px 22px}
+  .next-otter{width:72px;height:72px;top:-40px;right:16px}
+  .band{padding-top:32px;padding-bottom:48px}
+  .track{grid-auto-columns:88%;gap:14px}
+  .method{padding:22px 20px 20px}
+  .method h3{font-size:1.4rem}
+  .people{grid-template-columns:1fr;gap:30px}
+  .people article{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:start}
+  .people article>*{grid-column:2}
+  .people img,.people .initials{grid-column:1;grid-row:1 / span 6;width:92px}
+  .people .initials{font-size:1.5rem}
+  .people h3{margin-top:0}
+  footer{padding-top:32px;padding-bottom:36px}
+  .foot-meta{margin-top:36px}
+}
