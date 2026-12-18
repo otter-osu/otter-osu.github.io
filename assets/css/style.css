@@ -47,16 +47,24 @@ a:focus-visible{outline:2px solid var(--river-deep);outline-offset:3px}
 .band{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:72px;border-top:2px solid var(--rule)}
 .band-title{font-size:1.15rem;font-weight:600;line-height:1.25}
 
-.method+.method{margin-top:48px}
-.method h3{font-size:1.9rem;font-weight:600;letter-spacing:-.015em;line-height:1.1;color:var(--otter)}
-.method>p{margin-top:10px;color:var(--ink-2);max-width:38em}
-.method table{width:100%;border-collapse:collapse;margin-top:20px;font-size:17px}
-.method td{padding:12px 16px 12px 0;border-top:1px solid var(--rule-soft);vertical-align:baseline}
-.method tr:last-child td{border-bottom:1px solid var(--rule-soft)}
-.method td:first-child{width:150px;color:var(--ink-2)}
-.method td:nth-child(2){font-weight:500}
-.method td:nth-child(3){width:170px;color:var(--ink-2)}
-.method td:last-child{width:70px;text-align:right;padding-right:0}
+/* Method cards in one row; the row scrolls sideways when there are more than fit */
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--river-deep);outline-offset:4px}
+.method{scroll-snap-align:start;background:var(--river);padding:26px 28px 24px;display:flex;flex-direction:column}
+.method h3{font-size:1.6rem;font-weight:600;letter-spacing:-.015em;line-height:1.1;color:var(--otter)}
+.method>p{margin-top:10px;font-size:16px;color:var(--ink)}
+.talks{list-style:none;margin-top:auto;padding-top:22px}
+.talks li{padding:12px 0;border-top:1px solid rgba(31,91,99,.28);font-size:16px;font-weight:500}
+.talks li:last-child{padding-bottom:0}
+.talks .when{display:block;font-weight:400;font-size:14px;color:var(--river-deep);margin-bottom:2px}
+.talks a{margin-left:8px;font-weight:400}
+.band-head{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.track-nav{display:flex;gap:14px}
+.track-nav[hidden]{display:none}
+.track-nav button{font:inherit;font-size:15px;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 2px;color:var(--ink);cursor:pointer}
+.track-nav button:disabled{color:var(--rule-soft);border-color:var(--rule-soft);cursor:default}
+.track-nav button:focus-visible{outline:2px solid var(--river-deep);outline-offset:3px}
 
 .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .people img,.people .initials{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;display:block;background:var(--river)}
@@ -78,8 +86,6 @@ footer{border-top:2px solid var(--rule);padding-top:44px;padding-bottom:48px}
   .intro{grid-template-columns:1fr;gap:72px;padding-bottom:56px}
   .band,.foot-main{grid-template-columns:1fr;gap:20px}
   .people{grid-template-columns:1fr 1fr}
-  .method table,.method tbody,.method tr,.method td{display:block;width:auto!important;text-align:left!important}
-  .method tr{padding:12px 0;border-top:1px solid var(--rule-soft)}
-  .method td{border:0!important;padding:0}
+  .track{grid-auto-columns:86%}
 }
 @media(max-width:520px){.people{grid-template-columns:1fr}.top nav{gap:18px}}
